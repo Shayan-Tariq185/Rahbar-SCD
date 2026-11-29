@@ -1,0 +1,18 @@
+{
+    "apiVersion": "v1",
+    "data": {
+        "gate.yaml": "schema_version: '1.0'\npolicy_mode: release\ndeclared_change: top_k\nfrozen: true\nbaseline_sha256: 65df946a6bd07bf1520b382dc170b5da768103b12cc0613f21604f8663262fff\nmax_recall5_drop: 0.02\nmin_faithfulness: 0.9\nmin_citation_validity: 0.95\nmin_abstention_correctness: 1.0\nmax_p95_latency_ms: 31055.004652502248\nrationale: Freeze before any candidate outcome. Keep all quality floors and allow\n  two-times the worst measured repeat p95 for local CPU/hosted-provider jitter; the\n  earlier independent A baseline varied from 3840 to 14648 ms. This is an operational\n  allowance, not a statistical confidence interval. Baseline worst repeat p95=15527.5\n  ms; headroom=2.0. Two repeats do not establish a statistical confidence interval;\n  preserve original quality floors.\n"
+    },
+    "kind": "ConfigMap",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"data\":{\"gate.yaml\":\"schema_version: '1.0'\\npolicy_mode: release\\ndeclared_change: top_k\\nfrozen: true\\nbaseline_sha256: 65df946a6bd07bf1520b382dc170b5da768103b12cc0613f21604f8663262fff\\nmax_recall5_drop: 0.02\\nmin_faithfulness: 0.9\\nmin_citation_validity: 0.95\\nmin_abstention_correctness: 1.0\\nmax_p95_latency_ms: 31055.004652502248\\nrationale: Freeze before any candidate outcome. Keep all quality floors and allow\\n  two-times the worst measured repeat p95 for local CPU/hosted-provider jitter; the\\n  earlier independent A baseline varied from 3840 to 14648 ms. This is an operational\\n  allowance, not a statistical confidence interval. Baseline worst repeat p95=15527.5\\n  ms; headroom=2.0. Two repeats do not establish a statistical confidence interval;\\n  preserve original quality floors.\\n\"},\"kind\":\"ConfigMap\",\"metadata\":{\"annotations\":{\"rahbar/policy-sha256\":\"908022fa8a098b727d20204cdf49261509d11eb645f221e5e53893ad856786f4\"},\"name\":\"release-gate\",\"namespace\":\"rahbar\"}}\n",
+            "rahbar/policy-sha256": "908022fa8a098b727d20204cdf49261509d11eb645f221e5e53893ad856786f4"
+        },
+        "creationTimestamp": "2026-11-28T14:42:58Z",
+        "name": "release-gate",
+        "namespace": "rahbar",
+        "resourceVersion": "38013",
+        "uid": "49c41a22-376f-4ac9-a993-604a4191b8b4"
+    }
+}

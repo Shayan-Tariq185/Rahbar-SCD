@@ -1,0 +1,85 @@
+{
+  "provenance": "real",
+  "provider": {
+    "name": "hosted",
+    "model": "qwen/qwen3.8-27b",
+    "version": "qwen/qwen3.8-27b",
+    "parameters": {
+      "temperature": 0.2
+    }
+  },
+  "evidence": {
+    "request_id": "3d0c872a4c0a4417999729f83060d88b",
+    "trace_id": "96fc09a070284e45875de3cee76a69d9",
+    "retrieval": {
+      "query": "What CGPA places an undergraduate student on academic warning?",
+      "identity": {
+        "collection": "rahbar_rollback_fault",
+        "revision": "1",
+        "api_image": "rahbar-api:2124c3713328-a03",
+        "config_json": "{\"cache_threshold\": 0.9, \"index_pipeline_sha256\": \"39ec2961a01623cc69381a5eaf4de689e7e008d1937449fac538b649803669e0\", \"prompt_version\": \"v1\", \"relevance_floor\": 0.35, \"temperature\": 0.2, \"top_k\": 1}",
+        "corpus_sha256": "46ca5fc52a5b92331c9be07057145751a58d149be215a5a954e3f6d55ae38286",
+        "pipeline_sha256": "39ec2961a01623cc69381a5eaf4de689e7e008d1937449fac538b649803669e0",
+        "embedding": {
+          "model": "nomic-embed-text",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "dimension": 768
+        },
+        "provenance": "real",
+        "vector_sha256": "be4be05bd19a6d9cb03af0d4bbb63d50788da3c49d17ea612afdfe2b7b94a73a"
+      },
+      "passages": [
+        {
+          "rank": 1,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0116::c6535c427d5d",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "5.6 If CGPA remains below 2.00 for",
+          "page": 24,
+          "score": 0.849086,
+          "text": "5.4 Minimum CGPA required to avoid academic warning is 2.00\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.\n18 | Undergraduate Academic Rules and Regulations 2026"
+        }
+      ],
+      "filters_json": "{\"where\": {\"superseded\": false}}",
+      "latency_ms": 351.574
+    },
+    "answer": "A CGPA below 2.00 places an undergraduate student on academic warning.",
+    "answered_from_context": false,
+    "citations": [],
+    "prompt_json": "{\"messages\": [{\"content\": \"You are a precise document QA system. Return strictly JSON.\", \"role\": \"system\"}, {\"content\": \"You are a helpful assistant answering strictly from the provided EVIDENCE.\\nAnswer the question directly, cite the exact source and section from the evidence.\\nIf the evidence does not contain the answer, say so honestly.\\n\\nEVIDENCE:\\n[1] academic-rules-handbook-jun-2026.pdf / 5.6 If CGPA remains below 2.00 for / page 24\\n5.4 Minimum CGPA required to avoid academic warning is 2.00\\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.\\n18 | Undergraduate Academic Rules and Regulations 2026\\n\\nQUESTION:\\nWhat CGPA places an undergraduate student on academic warning?\\n\\nYou must return ONLY a JSON object conforming to this schema:\\n{\\\"$defs\\\": {\\\"Citation\\\": {\\\"properties\\\": {\\\"source\\\": {\\\"title\\\": \\\"Source\\\", \\\"type\\\": \\\"string\\\"}, \\\"section\\\": {\\\"title\\\": \\\"Section\\\", \\\"type\\\": \\\"string\\\"}, \\\"page\\\": {\\\"anyOf\\\": [{\\\"type\\\": \\\"integer\\\"}, {\\\"type\\\": \\\"null\\\"}], \\\"default\\\": null, \\\"title\\\": \\\"Page\\\"}}, \\\"required\\\": [\\\"source\\\", \\\"section\\\"], \\\"title\\\": \\\"Citation\\\", \\\"type\\\": \\\"object\\\"}}, \\\"description\\\": \\\"The model's output contract. Send its JSON schema to the model, then validate.\\\", \\\"properties\\\": {\\\"reasoning\\\": {\\\"title\\\": \\\"Reasoning\\\", \\\"type\\\": \\\"string\\\"}, \\\"answer\\\": {\\\"title\\\": \\\"Answer\\\", \\\"type\\\": \\\"string\\\"}, \\\"citations\\\": {\\\"items\\\": {\\\"$ref\\\": \\\"#/$defs/Citation\\\"}, \\\"title\\\": \\\"Citations\\\", \\\"type\\\": \\\"array\\\"}, \\\"answered_from_context\\\": {\\\"title\\\": \\\"Answered From Context\\\", \\\"type\\\": \\\"boolean\\\"}, \\\"confidence\\\": {\\\"enum\\\": [\\\"high\\\", \\\"medium\\\", \\\"low\\\"], \\\"title\\\": \\\"Confidence\\\", \\\"type\\\": \\\"string\\\"}}, \\\"required\\\": [\\\"reasoning\\\", \\\"answer\\\", \\\"citations\\\", \\\"answered_from_context\\\", \\\"confidence\\\"], \\\"title\\\": \\\"Answer\\\", \\\"type\\\": \\\"object\\\"}\", \"role\": \"user\"}], \"model\": \"qwen/qwen3.8-27b\", \"response_format\": {\"type\": \"json_object\"}, \"seed\": 42, \"temperature\": 0.2}",
+    "generation_skipped_reason": null,
+    "cache_hit": false,
+    "original_trace_id": null,
+    "stage_latencies_ms": [
+      [
+        "embed",
+        0.0
+      ],
+      [
+        "cache_lookup",
+        0.0
+      ],
+      [
+        "retrieve",
+        351.574
+      ],
+      [
+        "guardrail",
+        0.107
+      ],
+      [
+        "generate",
+        617.353
+      ],
+      [
+        "validate",
+        0.061
+      ]
+    ],
+    "guardrail_actions": [
+      "pass"
+    ],
+    "errors": []
+  }
+}

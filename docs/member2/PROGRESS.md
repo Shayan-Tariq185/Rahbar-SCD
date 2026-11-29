@@ -1,14 +1,13 @@
 # Current Assignment 03 status
 
-This supersedes early audit/handoff status. PR #33 is draft; no merge was performed.
+PR #33 contains both members' current work; no merge has been performed.
 
-- A1 complete: 13 B documents; 5 indexed, 7 quarantined, 1 archived; four checks with reasons.
-- A2 complete: zero-embedding unchanged run and real changed/deleted/restored sandbox proofs. Baseline original hashes preserved.
-- B complete: 36 v1 questions, 8 genuinely human-written, 8 actual synthetic reviews and 8 real human answer labels; A and A+B each evaluated twice with fixed v1 inputs.
-- C in progress: fresh A-based baseline complete; top-k 1 failed recall and did not change the live template/revision. Top-k 6 ConfigMap demo completed as expected. The first original-policy run passed quality but failed latency; subsequent attempts hit provider errors/quota. Fresh account-3 retry is queued behind the expanded regression, with the original policy unchanged.
-- D measured: exact traces, prompt reconstruction and injection handling captured. Section-metadata sanitation is a limitation. Both-member five-line diagnosis review was deferred by the user, not invented.
-- E complete: fixed live set/model/policy gave 67.5% before and 97.5% after seven new questions. V2 contains 43 questions. Final v2 regression is running on the original A/20b/top-5 baseline.
-- F in progress: real objects/PVCs/Jobs/ConfigMap and isolated scheduled writer installed. Corrected API retains three replicas. Measured resource profiles and a successful isolated scheduled-ingestion/query rehearsal are recorded; successful release/undo evidence remains pending. Legacy reindex is suspended to prevent an unsynchronized writer during experiments.
-- G in progress: editable draft rendered and visually inspected at eight body pages. Twenty actual manual screenshots are present. Release/v2 measured fields remain pending; Student 1/Student 2 and blank roll fields are intentional user placeholders.
+- A complete: 13 Batch B documents, 5 indexed, 7 quarantined, 1 archived. Unchanged, changed, deleted and restored proofs preserve baseline originals.
+- B complete: actual human questions, reviews and answer labels; A and A+B evaluated twice with frozen v1 inputs.
+- C complete: top-k 1 failed recall without rollout. Final top-k 6 passed the original frozen policy: recall 0.741935, faithfulness/citations/abstention 1.0, worst p95 17745 ms. Earlier latency/provider failures remain recorded.
+- D measured: full traces, prompt reconstruction, 570-query simulated-window summary and injection handling. Malicious section metadata remains a hardening limitation. The separate five-line human diagnosis review was deferred by the user; no approvals are invented.
+- E complete: coverage 67.5% before and 97.5% after. V2 regression completed twice and exposed one unsupported-question abstention limitation (10/11 correct).
+- F complete: persistent objects, scheduled-ingestion rehearsal and resource measurements. Release to revision 6 and operator-fault rollback succeeded. Fresh trace 3fc24086bb7d4d978661835c62138e31 proves restored collection/embed pin with cache BYPASS. Chroma request is now 1280Mi; normal HPA range 3-8 is restored.
+- G: measured DOCX and PDF with 20 actual screenshots are assembled. Fill the intentionally blank student identities and capture the final pass/recovery/metrics evidence from SCREENSHOTS.md.
 
-See DEMO.md, SCREENSHOTS.md and report/inputs.json for actual commands, controls and explicit evidence paths. No unexecuted outcome is treated as successful.
+See DEMO.md, SCREENSHOTS.md and report/inputs.json for controls and explicit evidence paths. The v2 baseline capture is not release authorization; the v1 controlled candidate has its own actual passing gate.

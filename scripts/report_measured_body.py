@@ -80,6 +80,8 @@ def build(inputs, artifacts, p, table, page_break):
     page += table(['Typo noise minus clean', 'Run 1 delta', 'Run 2 delta'], noise or [['Pending', '', '']], [4860, 2250, 2250])
     page += p(text('evaluation_method'))
     page += p(text('judge_calibration'))
+    if artifacts.get('final_v2'):
+        page += p(text('final_v2'))
     pages.append(page)
 
     page = p('Controlled pipeline change and release', 'Heading1')
@@ -125,7 +127,7 @@ def build(inputs, artifacts, p, table, page_break):
     page += p('Diagnosis using only one recorded trace', 'Heading2')
     for line in inputs.get('trace_diagnosis') or ['Pending trace diagnosis']:
         page += p(line)
-    page += p('Human diagnosis reviewers: ' + ', '.join(inputs.get('trace_diagnosis_reviewers', [])))
+    page += p('Human diagnosis review: ' + (', '.join(inputs.get('trace_diagnosis_reviewers', [])) or 'Deferred by the user; no approvals recorded.'))
     page += p(text('trace_summary'))
     pages.append(page)
 

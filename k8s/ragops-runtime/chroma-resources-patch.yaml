@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
         - name: chroma
-          # The former 512Mi limit produced observed OOMKilled events.
+          # Observed window maximum: 1087Mi. Request 1280Mi; retain 1536Mi limit.
           resources:
-            requests: {cpu: 200m, memory: 512Mi}
+            requests: {cpu: 200m, memory: 1280Mi}
             limits: {cpu: 1000m, memory: 1536Mi}

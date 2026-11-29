@@ -9,7 +9,13 @@
 
 ---
 
-## Architecture
+For Assignment 03, use the [RAGOps cluster guide](k8s/README.md),
+[measured demonstration](docs/member2/DEMO.md) and [current status](docs/member2/PROGRESS.md).
+Its runtime overlay uses verified ingestion, hosted generation, persistent traces,
+read-only evaluation Jobs and release gates. The sections below preserve the
+Assignment 02 deployment workflow; the Assignment 03 scheduled writer is `ragops-ingest`.
+
+## Assignment 02 Architecture
 
 ```mermaid
 graph TD
@@ -184,14 +190,14 @@ Assignment 03 now integrates document verification/versioning, three-level evalu
 release gates, exact traces and query coverage while preserving Assignment 02 interfaces.
 Real Kubernetes evidence includes Batch B verification, unchanged/changed/deleted/restored
 proofs, two-pass A and A+B suites, eight actual human answer labels and coverage rising
-from 67.5% to 97.5%. A fresh controlled baseline and failed top-k candidate are recorded;
-remaining release checks are tracked separately from offline tests.
+from 67.5% to 97.5%. The final top-k 6 candidate passed the original frozen policy;
+controlled rollout and rollback are verified by a new cache-bypassed trace.
 
 Use the [current status](docs/member2/PROGRESS.md), [measured demo](docs/member2/DEMO.md),
 [Windows screenshot commands](docs/member2/SCREENSHOTS.md), and [fresh-cluster startup](k8s/README.md).
 Early audit/H0 handoffs remain historical context. Source-image pins are recorded in
 `config/runtime-images.json`; explicit report paths are in `report/inputs.json`.
-The integration PR remains draft until its measured release/recovery evidence is complete.
+PR #33 contains the integrated work of both members. Consult the current status and screenshot sheet before merging into dev.
 
 - [Architecture & StatefulSet Deep Dive](docs/ARCHITECTURE.md)
 - [Document Corpus Specifications](docs/CORPUS.md)

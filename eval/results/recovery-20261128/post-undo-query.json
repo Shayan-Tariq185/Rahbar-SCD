@@ -1,0 +1,151 @@
+{
+  "provenance": "real",
+  "provider": {
+    "name": "hosted",
+    "model": "qwen/qwen3.8-27b",
+    "version": "qwen/qwen3.8-27b",
+    "parameters": {
+      "temperature": 0.2
+    }
+  },
+  "evidence": {
+    "request_id": "dbdee1f0084b464388ccc91879ad725c",
+    "trace_id": "3fc24086bb7d4d978661835c62138e31",
+    "retrieval": {
+      "query": "What CGPA places an undergraduate student on academic warning?",
+      "identity": {
+        "collection": "rahbar_cand_good",
+        "revision": "1",
+        "api_image": "rahbar-api:2124c3713328-a03",
+        "config_json": "{\"cache_threshold\": 0.9, \"index_pipeline_sha256\": \"39ec2961a01623cc69381a5eaf4de689e7e008d1937449fac538b649803669e0\", \"prompt_version\": \"v1\", \"relevance_floor\": 0.35, \"temperature\": 0.2, \"top_k\": 6}",
+        "corpus_sha256": "46ca5fc52a5b92331c9be07057145751a58d149be215a5a954e3f6d55ae38286",
+        "pipeline_sha256": "39ec2961a01623cc69381a5eaf4de689e7e008d1937449fac538b649803669e0",
+        "embedding": {
+          "model": "nomic-embed-text",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "dimension": 768
+        },
+        "provenance": "real",
+        "vector_sha256": "be4be05bd19a6d9cb03af0d4bbb63d50788da3c49d17ea612afdfe2b7b94a73a"
+      },
+      "passages": [
+        {
+          "rank": 1,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0116::c6535c427d5d",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "5.6 If CGPA remains below 2.00 for",
+          "page": 24,
+          "score": 0.849086,
+          "text": "5.4 Minimum CGPA required to avoid academic warning is 2.00\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.\n18 | Undergraduate Academic Rules and Regulations 2026"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0114::a42694fd0587",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "5.4 Minimum CGPA required to avoid academic warning is 2.00",
+          "page": 24,
+          "score": 0.845943,
+          "text": "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0115::a077e31d4c92",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "5.5 If at the end of a",
+          "page": 24,
+          "score": 0.836182,
+          "text": "5.4 Minimum CGPA required to avoid academic warning is 2.00\n5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0117::924581743726",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "5.7 If the CGPA equals or exceeds 2.00 after the 1st or 2nd",
+          "page": 25,
+          "score": 0.784966,
+          "text": "5.7 If the CGPA equals or exceeds 2.00 after the 1st or 2nd academic warning, the warning count is reset to zero. Repeating a Course"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0077::250e5191fcac",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "3.28 If the CGPA of an undergraduate",
+          "page": 17,
+          "score": 0.742693,
+          "text": "3.17 A former student whose admission was closed due to 3rd\n3.28 If the CGPA of an undergraduate student fall below the acceptable threshold of 2.00 for third consecutive semester, then his/her admission is closed."
+        },
+        {
+          "rank": 6,
+          "chunk_id": "academic-rules-handbook-jun-2026::2026-06::0086::c5ad1009dd6d",
+          "doc_id": "academic-rules-handbook-jun-2026",
+          "doc_version": "2026-06",
+          "source": "academic-rules-handbook-jun-2026.pdf",
+          "section": "4.4 A student under academic warning or",
+          "page": 19,
+          "score": 0.729469,
+          "text": "4. Registration\n4.4 A student under academic warning or probation: a) Must register for all such courses, in which the grade was F, provided these courses are being offered. b) Should register for all such courses, in which the grade was D, D+ or C-, provided these courses are being offered. c) Should not register for more than five courses. d) Parents/guardian will be called to the campus for a meeting with the HoD for sharing the unsatisfactory\nUndergraduate Academic Rules and Regulations 2026 | 13\nacademic performance of the student.\ne) Students on 2nd academic warning must NOT register\nfor a new course, unless recommended by the HoD\nand approved by Controller of Examinations.\nRegistration of courses with Theory and associated Lab:"
+        }
+      ],
+      "filters_json": "{\"where\": {\"superseded\": false}}",
+      "latency_ms": 205.023
+    },
+    "answer": "A CGPA below 2.00 places an undergraduate student on academic warning.",
+    "answered_from_context": true,
+    "citations": [
+      {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "5.4 Minimum CGPA required to avoid academic warning is 2.00",
+        "page": 24
+      },
+      {
+        "source": "academic-rules-handbook-jun-2026.pdf",
+        "section": "5.5 If at the end of a",
+        "page": 24
+      }
+    ],
+    "prompt_json": "{\"messages\": [{\"content\": \"You are a precise document QA system. Return strictly JSON.\", \"role\": \"system\"}, {\"content\": \"You are a helpful assistant answering strictly from the provided EVIDENCE.\\nAnswer the question directly, cite the exact source and section from the evidence.\\nIf the evidence does not contain the answer, say so honestly.\\n\\nEVIDENCE:\\n[1] academic-rules-handbook-jun-2026.pdf / 5.6 If CGPA remains below 2.00 for / page 24\\n5.4 Minimum CGPA required to avoid academic warning is 2.00\\n5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed.\\n18 | Undergraduate Academic Rules and Regulations 2026\\n\\n[2] academic-rules-handbook-jun-2026.pdf / 5.4 Minimum CGPA required to avoid academic warning is 2.00 / page 24\\n5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs.\\n\\n[3] academic-rules-handbook-jun-2026.pdf / 5.5 If at the end of a / page 24\\n5.4 Minimum CGPA required to avoid academic warning is 2.00\\n5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one.\\n\\n[4] academic-rules-handbook-jun-2026.pdf / 5.7 If the CGPA equals or exceeds 2.00 after the 1st or 2nd / page 25\\n5.7 If the CGPA equals or exceeds 2.00 after the 1st or 2nd academic warning, the warning count is reset to zero. Repeating a Course\\n\\n[5] academic-rules-handbook-jun-2026.pdf / 3.28 If the CGPA of an undergraduate / page 17\\n3.17 A former student whose admission was closed due to 3rd\\n3.28 If the CGPA of an undergraduate student fall below the acceptable threshold of 2.00 for third consecutive semester, then his/her admission is closed.\\n\\n[6] academic-rules-handbook-jun-2026.pdf / 4.4 A student under academic warning or / page 19\\n4. Registration\\n4.4 A student under academic warning or probation: a) Must register for all such courses, in which the grade was F, provided these courses are being offered. b) Should register for all such courses, in which the grade was D, D+ or C-, provided these courses are being offered. c) Should not register for more than five courses. d) Parents/guardian will be called to the campus for a meeting with the HoD for sharing the unsatisfactory\\nUndergraduate Academic Rules and Regulations 2026 | 13\\nacademic performance of the student.\\ne) Students on 2nd academic warning must NOT register\\nfor a new course, unless recommended by the HoD\\nand approved by Controller of Examinations.\\nRegistration of courses with Theory and associated Lab:\\n\\nQUESTION:\\nWhat CGPA places an undergraduate student on academic warning?\\n\\nYou must return ONLY a JSON object conforming to this schema:\\n{\\\"$defs\\\": {\\\"Citation\\\": {\\\"properties\\\": {\\\"source\\\": {\\\"title\\\": \\\"Source\\\", \\\"type\\\": \\\"string\\\"}, \\\"section\\\": {\\\"title\\\": \\\"Section\\\", \\\"type\\\": \\\"string\\\"}, \\\"page\\\": {\\\"anyOf\\\": [{\\\"type\\\": \\\"integer\\\"}, {\\\"type\\\": \\\"null\\\"}], \\\"default\\\": null, \\\"title\\\": \\\"Page\\\"}}, \\\"required\\\": [\\\"source\\\", \\\"section\\\"], \\\"title\\\": \\\"Citation\\\", \\\"type\\\": \\\"object\\\"}}, \\\"description\\\": \\\"The model's output contract. Send its JSON schema to the model, then validate.\\\", \\\"properties\\\": {\\\"reasoning\\\": {\\\"title\\\": \\\"Reasoning\\\", \\\"type\\\": \\\"string\\\"}, \\\"answer\\\": {\\\"title\\\": \\\"Answer\\\", \\\"type\\\": \\\"string\\\"}, \\\"citations\\\": {\\\"items\\\": {\\\"$ref\\\": \\\"#/$defs/Citation\\\"}, \\\"title\\\": \\\"Citations\\\", \\\"type\\\": \\\"array\\\"}, \\\"answered_from_context\\\": {\\\"title\\\": \\\"Answered From Context\\\", \\\"type\\\": \\\"boolean\\\"}, \\\"confidence\\\": {\\\"enum\\\": [\\\"high\\\", \\\"medium\\\", \\\"low\\\"], \\\"title\\\": \\\"Confidence\\\", \\\"type\\\": \\\"string\\\"}}, \\\"required\\\": [\\\"reasoning\\\", \\\"answer\\\", \\\"citations\\\", \\\"answered_from_context\\\", \\\"confidence\\\"], \\\"title\\\": \\\"Answer\\\", \\\"type\\\": \\\"object\\\"}\", \"role\": \"user\"}], \"model\": \"qwen/qwen3.8-27b\", \"response_format\": {\"type\": \"json_object\"}, \"seed\": 42, \"temperature\": 0.2}",
+    "generation_skipped_reason": null,
+    "cache_hit": false,
+    "original_trace_id": null,
+    "stage_latencies_ms": [
+      [
+        "embed",
+        0.0
+      ],
+      [
+        "cache_lookup",
+        0.001
+      ],
+      [
+        "retrieve",
+        205.023
+      ],
+      [
+        "guardrail",
+        0.381
+      ],
+      [
+        "generate",
+        744.89
+      ],
+      [
+        "validate",
+        0.361
+      ]
+    ],
+    "guardrail_actions": [
+      "pass"
+    ],
+    "errors": []
+  }
+}

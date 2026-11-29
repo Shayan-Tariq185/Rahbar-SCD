@@ -138,3 +138,84 @@ This completed scheduled-template Job and real query returned Cedar42 from the n
 ## Pending final runtime captures
 
 C2, successful evaluation, ConfigMap flip, rollout/undo and final metrics commands will be added after their actual outcomes are recorded.
+
+## Expanded golden v2 regression
+
+Run in PowerShell from the integration working directory:
+
+```powershell
+Get-Content 'eval\results\final-v2-20261129\eval-20261129t044359z-e5e75be4\suite-20261129T044529Z-0ad625ec.md' -Encoding UTF8
+wsl -d Ubuntu-22.04 --exec kubectl get job rahbar-eval-final-v2 -n rahbar
+```
+
+Save as `E3-expanded-regression-1.png` etc. Actual exit 0 means the complete two-pass baseline capture finished. It is not a release gate pass: abstention correctness is 10/11, so the additional unsupported login-support question exposes a remaining limitation.
+## F4 API stdout and metrics
+
+After final recovery, open a PowerShell window in the integration working directory:
+
+```powershell
+wsl -d Ubuntu-22.04 --exec kubectl port-forward svc/api -n rahbar 8000:8000
+```
+
+Keep it open. In a second PowerShell window in the same directory:
+
+```powershell
+curl.exe --fail --silent http://127.0.0.1:8000/healthz
+curl.exe --fail --silent http://127.0.0.1:8000/readyz
+curl.exe --fail --silent http://127.0.0.1:8000/metrics | Select-String '^rahbar_(requests_total|abstentions_total|injection_attempts_total|stage_latency_seconds_count|top1_similarity_count)'
+```
+
+Save as `F4-metrics-1.png` etc. These commands display the current serving pod's counters; replicas have separate counters.
+## Final C2 passing gate and F2 successful evaluation
+
+PowerShell working directory:
+`C:\Users\PC\Desktop\5th Semester\Software Construction and Development\Assignment-2\tmp\integrated-evidence`
+
+```powershell
+Get-Content 'eval\results\controlled-release-20261129\good-account3\eval-20261129t050357z-86212cb1\gate-20261129T052238Z-b406f1d6.md' -Encoding UTF8
+wsl -d Ubuntu-22.04 --exec kubectl get job rahbar-eval-good-account3 -n rahbar
+```
+
+Save as `C2-passed-gate.png`.
+
+```powershell
+wsl -d Ubuntu-22.04 --exec kubectl logs job/rahbar-eval-good-account3 -n rahbar --tail=18
+```
+
+Save as `F2-successful-eval.png` (split sequentially if needed).
+
+## Final F3 rollout and undo
+
+```powershell
+Get-Content 'eval\results\recovery-20261128\commands.log' | Select-String 'deployment|trace_id=|rollout undo|VERIFIED|Post-undo'
+wsl -d Ubuntu-22.04 --exec kubectl rollout status deployment/api -n rahbar
+wsl -d Ubuntu-22.04 --exec kubectl rollout history deployment/api -n rahbar
+```
+
+Save sequential complete captures as `F3-recovery-1.png` etc. This displays the recorded actual rollout and undo; do not trigger another undo for screenshots.
+
+```powershell
+$t = Get-Content 'eval\results\recovery-20261128\post-undo-trace.json' -Raw | ConvertFrom-Json
+$t | Select-Object trace_id,collection,config,cache_status,outcome,error | ConvertTo-Json -Depth 5
+```
+
+Save as `F3-post-undo-trace.png`. Correct collection: rahbar_cand_good; top_k: 6; cache: BYPASS; native embedding digest restored.
+
+## Final F4 actual JSON trace on stdout
+
+```powershell
+$logs = wsl -d Ubuntu-22.04 --exec kubectl logs -n rahbar -l app=rahbar-api --tail=1000
+$record = $logs | Where-Object { $_ -match '3fc24086bb7d4d978661835c62138e31' -and $_ -match 'query_trace' } | Select-Object -First 1
+$record | ConvertFrom-Json | Select-Object ts,level,logger,msg,request_id,trace_id | ConvertTo-Json
+```
+
+Save as `F4-json-stdout.png`. This explicitly projects fields from the real Kubernetes stdout record; the full trace is already in the D1 appendix and the post-undo JSON artifact. Then capture the metrics commands in the earlier F4 section.
+## Rebuild the submission PDF after filling names and adding screenshots
+
+Save and close the edited DOCX first. In PowerShell from the integration working directory:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\finalize_report.ps1
+```
+
+This uses installed Word and the existing managed Python runtime, exports the body, refuses more than eight body pages, and appends every actual PNG/JPG in report/appendix. It updates report/Assignment03_Report.pdf. No screenshot is invented. Commit the edited report and new screenshots before merging PR #33.

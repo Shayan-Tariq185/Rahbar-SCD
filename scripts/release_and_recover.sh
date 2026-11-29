@@ -10,6 +10,7 @@ EVALUATION_JOB="${3:-rahbar-eval-good}"
 OUT=eval/results/recovery-20261128
 [[ "$(kubectl config current-context)" == minikube ]] || exit 2
 mkdir -p "$OUT" traces
+exec > >(tee "$OUT/commands.log") 2>&1
 bash scripts/eval_wait_job.sh "$EVALUATION_JOB" 3600
 for attempt in $(seq 1 60); do [[ ! -f "$GOOD_RUN/job_exit.json" ]] || break; sleep 2; done
 "$PY" - "$GOOD_RUN" "$OUT/selected-inputs.json" <<'PY'

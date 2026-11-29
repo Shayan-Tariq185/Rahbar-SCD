@@ -1,0 +1,21 @@
+{
+    "timestamp_utc":  "2026-11-29T05:12:52.4166528Z",
+    "ci":  {
+               "conclusion":  "success",
+               "url":  "https://github.com/Shayan-Tariq185/Rahbar-SCD/actions/runs/46227150867",
+               "sha":  "77ae94467cd8df6d3a76527fa4771337d3e7405e"
+           },
+    "pytest":  {
+                   "command":  "python -m pytest tests/ragops/evaluation tests/ragops/runtime -q",
+                   "warnings":  1,
+                   "passed":  62
+               },
+    "kubeconform":  {
+                        "valid":  48,
+                        "invalid":  0,
+                        "errors":  0,
+                        "skipped":  0,
+                        "resources":  48
+                    },
+    "ruff":  "passed for changed report and evidence helpers"
+}

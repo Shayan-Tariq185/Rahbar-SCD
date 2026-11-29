@@ -25,3 +25,13 @@ Diagnosis trace: `38b45505c3254c9592715704e9670bb7`. Both-member five-line revie
 Injection trace: `b17c227460ce48bc8886ddea7446161d` sanitized the malicious line and returned the synthetic 50 GB quota. Compact trace `10ded7228b9846ba839aef575ccb330f` reveals retained malicious section wording, a hardening limitation. These real requests used the actual ASGI application inside the deployed API image, with an isolated A+B process configuration; they did not modify the serving API configurations. No actual key was disclosed. Reproducer: `scripts/trace_demo_in_pod.py`.
 
 The report is generated from explicit recorded artifacts. Student names/rolls, manual screenshots and the deferred diagnosis review remain human inputs. Initial failed setup/quota/judge attempts are retained separately from successful measured runs.
+
+## Final measured release and recovery
+
+The final run `eval/results/controlled-release-20261129/good-account3/eval-20261129t050357z-86212cb1` completed both passes and passed the unchanged frozen policy. Recall@5 was 0.741935, faithfulness/citation/abstention 1.0, maximum repeat p95 17745 ms. The original latency failure and provider failures remain preserved.
+
+`eval/results/recovery-20261128` contains the actual release audit, operator-fault and restored Deployment objects, fresh queries and command output. Known-good revision 6 was restored as revision 8. Post-undo trace `3fc24086bb7d4d978661835c62138e31` confirms `rahbar_cand_good`, the native embedding digest and cache BYPASS. Both fault and restored queries answered correctly; the demonstration proves configuration recovery.
+
+The expanded v2 suite completed twice separately on A/20b/top-5. It found gap-06 answered instead of abstaining (10/11 correct abstentions); this is documented, not relabelled as a release pass. The final v1 C gate uses its own unchanged inputs and Qwen model.
+
+The runtime overlay is the bootstrap configuration for reproducing the experiments. Reapplying it over the final live release resets serving settings. The committed release audit records the final atomic patch. Chroma request was raised to 1280Mi after measurements, and normal HPA 3-8 was restored.
