@@ -50,6 +50,7 @@
                         "report/appendix/A2-zero-embeddings.png",
                         "report/appendix/B1-evaluation.png",
                         "report/appendix/C1-failed-gate.png",
+                        "report/appendix/C2-passed-gate.png",
                         "report/appendix/D1-full-trace-1.png",
                         "report/appendix/D1-full-trace-2.png",
                         "report/appendix/D1-full-trace-3.png",
@@ -64,7 +65,10 @@
                         "report/appendix/F1-cluster-2.png",
                         "report/appendix/F1-cluster-3.png",
                         "report/appendix/F1-cluster-4.png",
+                        "report/appendix/F2-successful-eval.png",
                         "report/appendix/F3-blocked-rollout.png",
+                        "report/appendix/F3-post-undo-trace.png",
+                        "report/appendix/F3-recovery.png",
                         "report/appendix/F5-resource-samples.png"
                     ],
     "notes":  "Explicit paths only. Never select the newest JSON by glob. Student placeholders are intentional for the editable template.",

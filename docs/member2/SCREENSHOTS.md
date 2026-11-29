@@ -204,8 +204,9 @@ Save as `F3-post-undo-trace.png`. Correct collection: rahbar_cand_good; top_k: 6
 ## Final F4 actual JSON trace on stdout
 
 ```powershell
-$logs = wsl -d Ubuntu-22.04 --exec kubectl logs -n rahbar -l app=rahbar-api --tail=1000
-$record = $logs | Where-Object { $_ -match '3fc24086bb7d4d978661835c62138e31' -and $_ -match 'query_trace' } | Select-Object -First 1
+$logs = wsl -d Ubuntu-22.04 --exec kubectl logs -n rahbar -l app=rahbar-api --since=2h --tail=-1
+$record = $logs | Where-Object { $_ -match 'query_trace' } | Select-Object -Last 1
+if (-not $record) { throw 'No trace record found; generate a new query before capturing.' }
 $record | ConvertFrom-Json | Select-Object ts,level,logger,msg,request_id,trace_id | ConvertTo-Json
 ```
 

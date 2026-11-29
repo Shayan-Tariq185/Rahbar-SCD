@@ -8,6 +8,6 @@ PR #33 contains both members' current work; no merge has been performed.
 - D measured: full traces, prompt reconstruction, 570-query simulated-window summary and injection handling. Malicious section metadata remains a hardening limitation. The separate five-line human diagnosis review was deferred by the user; no approvals are invented.
 - E complete: coverage 67.5% before and 97.5% after. V2 regression completed twice and exposed one unsupported-question abstention limitation (10/11 correct).
 - F complete: persistent objects, scheduled-ingestion rehearsal and resource measurements. Release to revision 6 and operator-fault rollback succeeded. Fresh trace 3fc24086bb7d4d978661835c62138e31 proves restored collection/embed pin with cache BYPASS. Chroma request is now 1280Mi; normal HPA range 3-8 is restored.
-- G: measured DOCX and PDF with 20 actual screenshots are assembled. Fill the intentionally blank student identities and capture the final pass/recovery/metrics evidence from SCREENSHOTS.md.
+- G: measured DOCX and PDF with 24 actual screenshots are assembled. Fill the intentionally blank student identities and capture the corrected F4 stdout and metrics evidence from SCREENSHOTS.md.
 
 See DEMO.md, SCREENSHOTS.md and report/inputs.json for controls and explicit evidence paths. The v2 baseline capture is not release authorization; the v1 controlled candidate has its own actual passing gate.
