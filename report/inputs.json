@@ -69,6 +69,9 @@
                         "report/appendix/F3-blocked-rollout.png",
                         "report/appendix/F3-post-undo-trace.png",
                         "report/appendix/F3-recovery.png",
+                        "report/appendix/F4-json-stdout.png",
+                        "report/appendix/F4-metrics.png",
+                        "report/appendix/F4-port-forward.png",
                         "report/appendix/F5-resource-samples.png"
                     ],
     "notes":  "Explicit paths only. Never select the newest JSON by glob. Student placeholders are intentional for the editable template.",
