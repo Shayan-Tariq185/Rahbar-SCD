@@ -1,0 +1,187 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{\"rahbar/resources\":\"provisional; measure workload before final report\",\"rahbar/run-id\":\"eval-20261128t174215z-cb0334e0\"},\"labels\":{\"app\":\"rahbar-eval\"},\"name\":\"rahbar-eval-good-demo\",\"namespace\":\"rahbar\"},\"spec\":{\"activeDeadlineSeconds\":7200,\"backoffLimit\":0,\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-eval\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"EVAL_RUN_ID\",\"value\":\"eval-20261128t174215z-cb0334e0\"},{\"name\":\"EVAL_MODE\",\"value\":\"suite\"},{\"name\":\"EVAL_REPEAT\",\"value\":\"2\"},{\"name\":\"EVAL_BASELINE_MODE\",\"value\":\"false\"},{\"name\":\"RAGOPS_EVAL_IMAGE\",\"value\":\"rahbar-eval:837ab482ab37-m2\"},{\"name\":\"EVAL_GOLDEN_VERSION\",\"value\":\"v1\"},{\"name\":\"TARGET_API\",\"value\":\"http://api-candidate.rahbar.svc.cluster.local:8000\"},{\"name\":\"OLLAMA_URL\",\"value\":\"http://host.docker.internal:11434\"},{\"name\":\"JUDGE_MODEL\",\"value\":\"llama3.2:3b\"}],\"image\":\"rahbar-eval:837ab482ab37-m2\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"evaluation\",\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/results\",\"name\":\"results\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"},{\"mountPath\":\"/config\",\"name\":\"gate\",\"readOnly\":true}]}],\"enableServiceLinks\":false,\"restartPolicy\":\"Never\",\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"serviceAccountName\":\"eval-sa\",\"volumes\":[{\"name\":\"results\",\"persistentVolumeClaim\":{\"claimName\":\"rahbar-eval-results-pvc\"}},{\"emptyDir\":{},\"name\":\"tmp\"},{\"configMap\":{\"name\":\"release-gate\"},\"name\":\"gate\"}]}}}}\n",
+            "rahbar/resources": "provisional; measure workload before final report",
+            "rahbar/run-id": "eval-20261128t174215z-cb0334e0"
+        },
+        "creationTimestamp": "2026-11-28T17:42:19Z",
+        "generation": 1,
+        "labels": {
+            "app": "rahbar-eval"
+        },
+        "name": "rahbar-eval-good-demo",
+        "namespace": "rahbar",
+        "resourceVersion": "36482",
+        "uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 7200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "rahbar-eval",
+                    "batch.kubernetes.io/controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d",
+                    "batch.kubernetes.io/job-name": "rahbar-eval-good-demo",
+                    "controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d",
+                    "job-name": "rahbar-eval-good-demo"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "EVAL_RUN_ID",
+                                "value": "eval-20261128t174215z-cb0334e0"
+                            },
+                            {
+                                "name": "EVAL_MODE",
+                                "value": "suite"
+                            },
+                            {
+                                "name": "EVAL_REPEAT",
+                                "value": "2"
+                            },
+                            {
+                                "name": "EVAL_BASELINE_MODE",
+                                "value": "false"
+                            },
+                            {
+                                "name": "RAGOPS_EVAL_IMAGE",
+                                "value": "rahbar-eval:837ab482ab37-m2"
+                            },
+                            {
+                                "name": "EVAL_GOLDEN_VERSION",
+                                "value": "v1"
+                            },
+                            {
+                                "name": "TARGET_API",
+                                "value": "http://api-candidate.rahbar.svc.cluster.local:8000"
+                            },
+                            {
+                                "name": "OLLAMA_URL",
+                                "value": "http://host.docker.internal:11434"
+                            },
+                            {
+                                "name": "JUDGE_MODEL",
+                                "value": "llama3.2:3b"
+                            }
+                        ],
+                        "image": "rahbar-eval:837ab482ab37-m2",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "evaluation",
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/results",
+                                "name": "results"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/config",
+                                "name": "gate",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001
+                },
+                "serviceAccount": "eval-sa",
+                "serviceAccountName": "eval-sa",
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "name": "results",
+                        "persistentVolumeClaim": {
+                            "claimName": "rahbar-eval-results-pvc"
+                        }
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "tmp"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "release-gate"
+                        },
+                        "name": "gate"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastProbeTime": "2026-11-28T18:01:39Z",
+                "lastTransitionTime": "2026-11-28T18:01:39Z",
+                "message": "Job has reached the specified backoff limit",
+                "reason": "BackoffLimitExceeded",
+                "status": "True",
+                "type": "FailureTarget"
+            },
+            {
+                "lastProbeTime": "2026-11-28T18:01:39Z",
+                "lastTransitionTime": "2026-11-28T18:01:39Z",
+                "message": "Job has reached the specified backoff limit",
+                "reason": "BackoffLimitExceeded",
+                "status": "True",
+                "type": "Failed"
+            }
+        ],
+        "failed": 1,
+        "ready": 0,
+        "startTime": "2026-11-28T17:42:19Z",
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}

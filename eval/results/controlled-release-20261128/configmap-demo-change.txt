@@ -1,0 +1,34 @@
+Demo threshold: maximum p95 latency 0 ms. Demo decisions cannot authorize release.
+configmap/release-gate configured
+No image was built. Last evaluation image remains: rahbar-eval:837ab482ab37-m2
++ kubectl get configmap release-gate -n rahbar -o yaml
+apiVersion: v1
+data:
+  gate.yaml: |
+    schema_version: '1.0'
+    policy_mode: demo
+    declared_change: top_k
+    frozen: true
+    baseline_sha256: 65df946a6bd07bf1520b382dc170b5da768103b12cc0613f21604f8663262fff
+    max_recall5_drop: 0.02
+    min_faithfulness: 0.9
+    min_citation_validity: 0.95
+    min_abstention_correctness: 1.0
+    max_p95_latency_ms: 0
+    rationale: Freeze before any candidate outcome. Keep all quality floors and allow
+      two-times the worst measured repeat p95 for local CPU/hosted-provider jitter; the
+      earlier independent A baseline varied from 3840 to 14648 ms. This is an operational
+      allowance, not a statistical confidence interval. Baseline worst repeat p95=15527.5
+      ms; headroom=2.0. Two repeats do not establish a statistical confidence interval;
+      preserve original quality floors.
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"gate.yaml":"schema_version: '1.0'\npolicy_mode: demo\ndeclared_change: top_k\nfrozen: true\nbaseline_sha256: 65df946a6bd07bf1520b382dc170b5da768103b12cc0613f21604f8663262fff\nmax_recall5_drop: 0.02\nmin_faithfulness: 0.9\nmin_citation_validity: 0.95\nmin_abstention_correctness: 1.0\nmax_p95_latency_ms: 0\nrationale: Freeze before any candidate outcome. Keep all quality floors and allow\n  two-times the worst measured repeat p95 for local CPU/hosted-provider jitter; the\n  earlier independent A baseline varied from 3840 to 14648 ms. This is an operational\n  allowance, not a statistical confidence interval. Baseline worst repeat p95=15527.5\n  ms; headroom=2.0. Two repeats do not establish a statistical confidence interval;\n  preserve original quality floors.\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"release-gate","namespace":"rahbar"}}
+  creationTimestamp: "2026-11-28T14:42:58Z"
+  name: release-gate
+  namespace: rahbar
+  resourceVersion: "35158"
+  uid: 49c41a22-376f-4ac9-a993-604a4191b8b4
+Run a NEW eval_job.sh with --use-cluster-gate and the SAME explicit --image.

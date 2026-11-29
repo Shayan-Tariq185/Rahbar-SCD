@@ -1,0 +1,9 @@
+{
+  "run_id": "eval-20261128t173037z-76a6c34b",
+  "started_at": "2026-11-28T17:30:43+00:00",
+  "exit_code": 1,
+  "image": "rahbar-eval:837ab482ab37-m2",
+  "suite": "/results/runs/eval-20261128t173037z-76a6c34b/suite-20261128T173043Z-0515b3d6.json",
+  "decision": "/results/runs/eval-20261128t173037z-76a6c34b/gate-20261128T174201Z-1357c177.json",
+  "finished_at": "2026-11-28T17:42:02+00:00"
+}

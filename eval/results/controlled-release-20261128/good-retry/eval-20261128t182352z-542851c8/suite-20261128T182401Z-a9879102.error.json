@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "suite_error",
+  "run_id": "suite-20261128T182401Z-a9879102",
+  "timestamp": "2026-11-28T18:39:52+00:00",
+  "errors": [
+    "pipeline errors: generate: error; validate: fallback; RuntimeError: Hosted generation failed: ConnectError"
+  ],
+  "metrics": null
+}
