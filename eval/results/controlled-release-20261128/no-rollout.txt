@@ -1,0 +1,2 @@
+live PodTemplate unchanged: True; Deployment revision unchanged: True
+This checks the Deployment snapshot; release values must be pinned explicitly in its PodTemplate.

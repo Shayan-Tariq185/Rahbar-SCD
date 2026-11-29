@@ -1,10 +1,12 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: rahbar-coverage
+  name: rahbar-coverage-after
   namespace: rahbar
+  labels:
+    app: rahbar-eval
   annotations:
-    rahbar/run-id: pending-human-inputs
+    rahbar/run-id: eval-20261128t171133z-2f0ecbbb
     rahbar/resources: provisional; measure workload before final report
 spec:
   backoffLimit: 0
@@ -25,11 +27,11 @@ spec:
         fsGroup: 10001
       containers:
       - name: evaluation
-        image: rahbar-eval:build-required
+        image: rahbar-eval:52989146143d-m2
         imagePullPolicy: IfNotPresent
         env:
         - name: EVAL_RUN_ID
-          value: pending-human-inputs
+          value: eval-20261128t171133z-2f0ecbbb
         - name: EVAL_MODE
           value: coverage
         - name: EVAL_REPEAT
@@ -37,11 +39,13 @@ spec:
         - name: EVAL_BASELINE_MODE
           value: 'false'
         - name: RAGOPS_EVAL_IMAGE
-          value: rahbar-eval:build-required
+          value: rahbar-eval:52989146143d-m2
+        - name: EVAL_GOLDEN_VERSION
+          value: v2
         - name: TARGET_API
           value: http://api.rahbar.svc.cluster.local:8000
         - name: OLLAMA_URL
-          value: http://host.minikube.internal:11434
+          value: http://host.docker.internal:11434
         - name: JUDGE_MODEL
           value: llama3.2:3b
         securityContext:

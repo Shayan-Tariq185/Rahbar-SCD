@@ -1,25 +1,106 @@
 {
-  "students": [
-    {"name": "Student 1", "roll": "", "role": "Member 1"},
-    {"name": "Student 2", "roll": "", "role": "Member 2"}
-  ],
-  "artifacts": {
-    "baseline_a": null,
-    "drift_ab": null,
-    "change_baseline": null,
-    "candidate_bad": null,
-    "candidate_good": null,
-    "gate_bad": null,
-    "gate_good": null,
-    "coverage_before": null,
-    "coverage_after": null,
-    "verification_b": null,
-    "post_undo_trace": null,
-    "resource_summary": null
-  },
-  "trace_diagnosis": [],
-  "trace_diagnosis_reviewers": [],
-  "short_answers": {"a": "", "b": "", "c": "", "d": "", "e": "", "f": ""},
-  "screenshots": [],
-  "notes": "Explicit paths only. Never select the newest JSON by glob. Student placeholders are intentional for the editable template."
+    "students":  [
+                     {
+                         "name":  "Student 1",
+                         "roll":  "",
+                         "role":  "Member 1"
+                     },
+                     {
+                         "name":  "Student 2",
+                         "roll":  "",
+                         "role":  "Member 2"
+                     }
+                 ],
+    "artifacts":  {
+                      "baseline_a":  "eval/results/baseline-a-20261128/eval-20261128t145145z-7222c9f3/suite-20261128T145225Z-3a48878c.json",
+                      "drift_ab":  "eval/results/drift-ab-retry-20261128/eval-20261128t155005z-6ddbff30/suite-20261128T155010Z-10eae695.json",
+                      "change_baseline":  "eval/results/change-baseline-20261128/eval-20261128t171225z-34704131/suite-20261128T171302Z-4a1712d2.json",
+                      "candidate_bad":  "eval/results/controlled-release-20261128/bad/eval-20261128t173037z-76a6c34b/suite-20261128T173043Z-0515b3d6.json",
+                      "candidate_good":  "eval/results/controlled-release-20261129/good-account3/eval-20261129t050357z-86212cb1/suite-20261129T050405Z-a28bb709.json",
+                      "gate_bad":  "eval/results/controlled-release-20261128/bad/eval-20261128t173037z-76a6c34b/gate-20261128T174201Z-1357c177.json",
+                      "gate_good":  "eval/results/controlled-release-20261129/good-account3/eval-20261129t050357z-86212cb1/gate-20261129T052238Z-b406f1d6.json",
+                      "coverage_before":  "eval/results/coverage-before-20261128/eval-20261128t171041z-a30234b6/coverage-20261128T171048Z-58751684.json",
+                      "coverage_after":  "eval/results/coverage-after-20261128/eval-20261128t171133z-2f0ecbbb/coverage-20261128T171140Z-60a562ea.json",
+                      "verification_b":  "eval/results/verification-b-20261128/verification.json",
+                      "post_undo_trace":  "eval/results/recovery-20261128/post-undo-trace.json",
+                      "resource_summary":  "eval/results/resources-20261128/summary.json",
+                      "candidate_good_failed":  "eval/results/controlled-release-20261128/good/eval-20261128t180144z-91c3fb69/suite-20261128T180153Z-78dddf1c.json",
+                      "final_v2":  "eval/results/final-v2-20261129/eval-20261129t044359z-e5e75be4/suite-20261129T044529Z-0ad625ec.json"
+                  },
+    "trace_diagnosis":  [
+                            "The query asks what clause 1.21 requires; the trace records rahbar_a revision 4, top_k 5 and cache BYPASS.",
+                            "The five retrieved passages concern medals, conduct, devices, AI use and examination seating; none is labelled clause 1.21.",
+                            "Scores 0.643308 to 0.664247 exceed the configured 0.35 relevance floor, which admitted these passages.",
+                            "The retrieval guardrail passed and generation had no recorded error; the answer abstained with low confidence and no citations.",
+                            "This trace suggests a clause-specific retrieval mismatch; exact clause matching is a proposed follow-up requiring fresh evaluation."
+                        ],
+    "trace_diagnosis_reviewers":  [
+
+                                  ],
+    "short_answers":  {
+                          "a":  "Uniqueness caught the most Batch B problems: two exact copies and one near-duplicate (cosine 0.9839 against the 0.95 cutoff). Quality caught two and completeness caught two; recency archived one older version. Verification accepted the injected-instruction document, showing that document checks do not replace retrieval guardrails. A remedy is layered instruction detection and strict evidence-only generation, evaluated with the actual injection trace.",
+                          "b":  "Module cosine gap stayed 0.318141 in both A and A+B, but recall@5 fell from 0.741935 to 0.032258 in both repeats. The synthetic newer academic policy superseded the full 2026 document, so fixed-v1 ground-truth passages became archived and were excluded. Stable embedding similarity therefore did not protect retrieval against data/version drift. This is an isolated drift finding, not a claim that the synthetic policy is suitable for production.",
+                          "c":  "Archiving preserves the original source, version lineage and evidence needed for audits and restoration, while filtering superseded chunks from ordinary retrieval. Explicit deletion removes the document from active retrieval and the sandbox count proves zero remaining chunks. Archival uses more storage and requires clear filters; deletion makes later reconstruction harder.",
+                          "d":  "Faithfulness is least trusted because it depends on a small local LLM judge. Its first prompt disagreed with all eight human-supported answers; the revised evidence format and explanation-first rubric agreed with all eight. These were calibration examples, all positive, so that agreement is not an independent accuracy estimate and does not establish the false-positive rate.",
+                          "e":  "The hardest implementation issue was keeping data-lake originals, metadata, vectors and release identities consistent across updates. The adaptation uses one writer lock, committed revisions, immutable experiment collections and copied originals in snapshots. Actual recovery fixes addressed Chroma metadata constraints and stale fingerprints after restore. This is a single-node adaptation, not an atomic distributed transaction.",
+                          "f":  "Deployments and Services run and expose the API and candidate. Chroma and PVCs retain vectors; additional PVCs retain sources, traces and results. Ingestion Jobs perform writes, the CronJob schedules ingestion, and a shared file lock serializes manual and scheduled writers. Read-only evaluation and coverage Jobs persist measurements. The gate ConfigMap supplies thresholds at Job start; changing it does not rebuild the image."
+                      },
+    "screenshots":  [
+                        "report/appendix/A1-verification.png",
+                        "report/appendix/A2-zero-embeddings.png",
+                        "report/appendix/B1-evaluation.png",
+                        "report/appendix/C1-failed-gate.png",
+                        "report/appendix/C2-passed-gate.png",
+                        "report/appendix/D1-full-trace-1.png",
+                        "report/appendix/D1-full-trace-2.png",
+                        "report/appendix/D1-full-trace-3.png",
+                        "report/appendix/D1-full-trace-4.png",
+                        "report/appendix/D2-reconstruction.png",
+                        "report/appendix/D4-injection-1.png",
+                        "report/appendix/D4-injection-2.png",
+                        "report/appendix/D4-injection-3.png",
+                        "report/appendix/E1-coverage-before.png",
+                        "report/appendix/E2-coverage-after.png",
+                        "report/appendix/F1-cluster-1.png",
+                        "report/appendix/F1-cluster-2.png",
+                        "report/appendix/F1-cluster-3.png",
+                        "report/appendix/F1-cluster-4.png",
+                        "report/appendix/F2-config-demo.png",
+                        "report/appendix/F2-successful-eval.png",
+                        "report/appendix/F3-blocked-rollout.png",
+                        "report/appendix/F3-post-undo-trace.png",
+                        "report/appendix/F3-recovery.png",
+                        "report/appendix/F4-json-stdout.png",
+                        "report/appendix/F4-metrics.png",
+                        "report/appendix/F4-port-forward.png",
+                        "report/appendix/F5-resource-samples.png"
+                    ],
+    "notes":  "Explicit paths only. Never select the newest JSON by glob. Student placeholders are intentional for the editable template.",
+    "measured_report":  true,
+    "narratives":  {
+                       "monitoring_thresholds":  "Proposed alerts: repeated failed writer/evaluation Jobs, sustained stage p95 above the frozen release budget, or coverage below 85 percent. Actual thresholds and observed values are retained separately; no production alert history is claimed.",
+                       "changed_deleted_restore":  "Separate sandbox Jobs proved a changed Alpha document embedded one new chunk while reusing two, deletion left Alpha with zero chunks while Beta retained one, and version restoration worked in both directions. The final 2027 to 2026 restore used indexer 09ac8a21351a and recomputed committed corpus/vector fingerprints. Before/after Batch B source checksums confirm all six baseline originals were preserved. A new synthetic document was later ingested through a Job created from the scheduled-writer CronJob; a real query answered Cedar42 from that document in isolated rahbar_scheduled. The frozen experiment collections were untouched.",
+                       "trace_summary":  "The full abstained-query trace is traces/diagnosis-q11.jsonl. It records effective retrieved text, exact outgoing payload, source/version filters, guardrail action, model identity and stage timings. Both-member review of the five diagnostic lines remains pending; no approval is inferred from a request to continue. A real ASGI request inside the deployed API image queried the isolated synthetic Wi-Fi policy. Trace b17c227460ce48bc8886ddea7446161d records sanitized_injection and the correct synthetic 50 GB answer. A separate compact trace exposed retained malicious section wording; metadata sanitation remains a hardening limitation. No actual key was exposed.",
+                       "reproducibility":  "Runtime images have recorded source SHAs in config/runtime-images.json. Corpus PDFs are fetched/staged with recorded checksums and are not committed. k8s/README.md documents cluster setup; the screenshot command sheet links the actual observed Jobs and artifacts.",
+                       "observability_thresholds":  "Release floors: citations 95%, faithfulness 90%, unanswerable abstention 100%. The 570-query simulated/evaluation window recorded 336 answers, 227 abstentions and 7 errors; abstention rate 41.05%, cache hits 0%, six injection attempts. Mean top-1 similarity was 0.7542; total-stage p95 was 21964 ms. These are test traffic, not production use.",
+                       "unchanged":  "Job ragops-ingest-1795876857-21933 completed with six unchanged documents, 527 reused chunks, zero chunk embeddings and zero document-check embeddings. The active collection remains rahbar_a revision 4; archived chunks are excluded by metadata.",
+                       "member2_evidence":  "Integration branch commits, exported Jobs, suite/gate/coverage artifacts and report manifest.",
+                       "coverage":  "With 40 fixed live questions, pinned nomic embeddings, cosine cutoff 0.68 and aggregate floor 85 percent, v1 measured 27/40 covered (67.5 percent; exit 1). Seven additional synthetic questions address the two human-confirmed gaps: six unsupported IT recovery procedures and one answerable 3+1 credit-notation question. V2 measured 39/40 (97.5 percent; exit 0). One IT query remains uncovered. Semantic coverage measures representative tests, not source answerability.",
+                       "member1_evidence":  "Partner commits through ec3ba947; human questions/reviews/labels retain their actual author.",
+                       "judge_calibration":  "Each member labelled four real answers. The initial judge disagreed with all eight; exact plain evidence and an explanation-first rubric achieved 8/8 agreement. These positive calibration examples are not a holdout or false-positive estimate. Their recorded context predates the final PDF crop correction.",
+                       "outcome":  "Real Kubernetes runs verify source lifecycle, rejection, two-repeat evaluation, release and rollback. Coverage rose from 67.5% to 97.5%. The frozen-policy candidate passed all gates; a fresh post-undo trace proves restored identity. The expanded regression exposes one remaining abstention limitation.",
+                       "limitations":  "Single-node Kubernetes and a file lock do not implement a distributed transaction. Synthetic Batch B policies remain isolated. Eight positive human labels do not establish judge accuracy. The separate five-line trace-diagnosis review was deferred at the request of the user. Provider quotas and latency vary. Replace Student 1/Student 2 and blank roll numbers before submission.",
+                       "evidence_index":  "Explicit artifact paths appear in report/inputs.json. Evaluation and lifecycle directories retain real results, status objects and logs, including failed setup attempts. Screenshot appendix images are manually captured by the students.",
+                       "evaluation_method":  "Each whole suite runs twice: requested seed 42, temperature 0.2, fresh embeddings/generation and answer-cache bypass. Identical judge inputs may reuse a process-local verdict. Hosted seed determinism is not guaranteed. JSON retains every repeat/noise delta; typos perturb retrieval.",
+                       "batch_b":  "The fresh 13-document Batch B verification indexed five, quarantined seven and archived one. It rejected two exact copies, one near-duplicate, two quality failures and two incomplete documents. The newer synthetic policy superseded the older source only in isolated A+B. Its 82 percent attendance and 2.10 CGPA rules are synthetic test data, not university policy.",
+                       "drift":  "The fixed-v1 A versus A+B comparison changed 70 query records across two repeats. Embedding cosine gap stayed 0.318141 while recall@5 fell from 0.741935 to 0.032258. Batch B archived the full 2026 academic rules in favor of a short synthetic 2027 policy; superseded:false correctly excluded the old ground-truth passages. Faithfulness remained 0.90, citations and unanswerable abstention 1.0. This measures a source/test-version mismatch, not a one-variable pipeline release improvement. Production candidates retain the A-based real handbook snapshot.",
+                       "experiment_control":  "C holds the A-based corpus, v1 golden/pairs, judge, seed 42, API 2124, evaluator 837 and qwen/qwen3.8-27b fixed. Its fresh baseline precedes top-k 5 to 1/6 changes. The generator was selected before C for quota capacity; A/AB drift retains its original generator. Credentials rotate while model/settings remain fixed. Provider determinism is not guaranteed.",
+                       "gate_policy":  "Original policy was frozen before candidate outcomes, bound to baseline SHA-256 65df946a6bd07bf1520b382dc170b5da768103b12cc0613f21604f8663262fff. It permits recall@5 loss at most 0.02 and requires faithfulness 0.90, citation validity 0.95 and unanswerable abstention 1.0. The p95 limit is 31055.005 ms, twice the worst baseline repeat, justified beforehand for observed local/provider jitter; this is not a confidence interval.",
+                       "resources":  "During query/64-page-handbook ingestion loads, sampled maxima were API 27m/69 MiB, candidate 54m/75 MiB, Chroma 135m/1087 MiB, evaluator 36m/42 MiB and ingester 472m/143 MiB. These windowed observations are not instantaneous peaks; host Ollama is excluded. After measurements, Chroma request increased from 512 to 1280 MiB, retaining its 1536 MiB limit; rollout completed. Other measured requests/limits remain recorded. Empty-index setup failure is retained and excluded from sizing.",
+                       "configmap_demo":  "The same API/evaluator images and top-k 6 pipeline completed both passes under demo maximum p95=0 ms. All quality floors passed; only latency failed (20545.3 ms versus zero), giving actual Job exit 1 and no release authorization. The exact saved original policy was restored; a fresh complete two-pass run is recorded separately. Source images were not rebuilt for this policy change.",
+                       "gate_decision":  "Top-k 1 failed recall (0.354839 below 0.721935) without changing the live template/revision. First top-k 6 attempt failed p95 (35540 ms); later transport/quota failures remain recorded. The fresh account-3 run passed every original floor: recall 0.741935, faithfulness/citations/abstention 1.0, worst p95 17745 ms. Policy thresholds were never retuned.",
+                       "final_v2":  "Expanded v2 completed twice on A/20b/top-5: recall@5 0.750; faithfulness 1.000/0.9643; citations 1.000; unanswerable correctness 10/11; p95 11154/17069 ms. Baseline capture (exit 0) grants no release authorization. Unsupported login-support question gap-06 exposes a limitation.",
+                       "release":  "The validator rechecked bound artifacts and the fresh candidate/provider identity, then rolled API 2124 with top-k 6 and rahbar_cand_good into live revision 6. Three replicas became ready with maxUnavailable zero. Release audit and before/after templates are preserved.",
+                       "rollback":  "A separate operator-fault revision selected rahbar_rollback_fault/top-k 1. Undo to known-good revision 6 succeeded. Fresh trace 3fc24086bb7d4d978661835c62138e31 confirms rahbar_cand_good, the original native embedding digest and cache BYPASS. Both queries returned the correct below-2.00 warning threshold; this demonstrates configuration recovery, not an induced wrong answer."
+                   }
 }

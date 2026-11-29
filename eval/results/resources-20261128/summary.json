@@ -1,0 +1,135 @@
+{
+  "provenance": "real",
+  "profiles": [
+    {
+      "path": "eval/results/resources-20261128/controlled-query-load.txt",
+      "containers": {
+        "live_api": {
+          "observations": 36,
+          "max_cpu_millicores": 4.0,
+          "max_memory_mib": 68.0
+        },
+        "candidate_api": {
+          "observations": 12,
+          "max_cpu_millicores": 23.0,
+          "max_memory_mib": 75.0
+        },
+        "vector_store": {
+          "observations": 12,
+          "max_cpu_millicores": 9.0,
+          "max_memory_mib": 1085.0
+        },
+        "evaluation_worker": {
+          "observations": 12,
+          "max_cpu_millicores": 1.0,
+          "max_memory_mib": 42.0
+        }
+      }
+    },
+    {
+      "path": "eval/results/resources-20261128/handbook-ingestion-retry.txt",
+      "containers": {
+        "live_api": {
+          "observations": 99,
+          "max_cpu_millicores": 27.0,
+          "max_memory_mib": 69.0
+        },
+        "candidate_api": {
+          "observations": 33,
+          "max_cpu_millicores": 54.0,
+          "max_memory_mib": 74.0
+        },
+        "vector_store": {
+          "observations": 33,
+          "max_cpu_millicores": 135.0,
+          "max_memory_mib": 1087.0
+        },
+        "evaluation_worker": {
+          "observations": 33,
+          "max_cpu_millicores": 36.0,
+          "max_memory_mib": 41.0
+        },
+        "ingestion_worker": {
+          "observations": 2,
+          "max_cpu_millicores": 472.0,
+          "max_memory_mib": 143.0
+        }
+      }
+    }
+  ],
+  "maxima": {
+    "live_api": {
+      "max_cpu_millicores": 27.0,
+      "max_memory_mib": 69.0
+    },
+    "candidate_api": {
+      "max_cpu_millicores": 54.0,
+      "max_memory_mib": 75.0
+    },
+    "vector_store": {
+      "max_cpu_millicores": 135.0,
+      "max_memory_mib": 1087.0
+    },
+    "evaluation_worker": {
+      "max_cpu_millicores": 36.0,
+      "max_memory_mib": 42.0
+    },
+    "ingestion_worker": {
+      "max_cpu_millicores": 472.0,
+      "max_memory_mib": 143.0
+    }
+  },
+  "recorded_settings": {
+    "live_api": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    },
+    "candidate_api": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    },
+    "vector_store": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1536Mi"
+      },
+      "requests": {
+        "cpu": "200m",
+        "memory": "512Mi"
+      }
+    },
+    "ingestion_worker": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1536Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "512Mi"
+      }
+    },
+    "evaluation_worker": {
+      "limits": {
+        "cpu": "1",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "limitations": "kubectl top uses windowed samples, not exact instantaneous peaks. One isolated 64-page handbook ingestion ran during the ConfigMap demonstration; timing includes shared local-resource contention. Failed empty-index setup and earlier legacy-API samples are retained separately and excluded from these sizing maxima."
+}

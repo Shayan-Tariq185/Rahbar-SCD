@@ -1,0 +1,181 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "annotations": {
+            "cronjob.kubernetes.io/instantiate": "manual"
+        },
+        "creationTimestamp": "2026-11-28T18:42:38Z",
+        "generation": 1,
+        "labels": {
+            "app": "rahbar-indexer",
+            "batch.kubernetes.io/controller-uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab",
+            "batch.kubernetes.io/job-name": "ragops-scheduled-rehearsal-20261128",
+            "controller-uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab",
+            "job-name": "ragops-scheduled-rehearsal-20261128"
+        },
+        "name": "ragops-scheduled-rehearsal-20261128",
+        "namespace": "rahbar",
+        "ownerReferences": [
+            {
+                "apiVersion": "batch/v1",
+                "controller": true,
+                "kind": "CronJob",
+                "name": "ragops-ingest",
+                "uid": "52852965-e3dc-4926-a659-6dfedee972e4"
+            }
+        ],
+        "resourceVersion": "39193",
+        "uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab"
+    },
+    "spec": {
+        "backoffLimit": 2,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "rahbar-indexer",
+                    "batch.kubernetes.io/controller-uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab",
+                    "batch.kubernetes.io/job-name": "ragops-scheduled-rehearsal-20261128",
+                    "controller-uid": "43fd0b37-096c-48c5-aa7d-33f83aa060ab",
+                    "job-name": "ragops-scheduled-rehearsal-20261128"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "python",
+                            "-m",
+                            "ragops.ingest",
+                            "run",
+                            "--collection",
+                            "rahbar_scheduled",
+                            "--batch-dir",
+                            "/datalake/inbox/scheduled"
+                        ],
+                        "env": [
+                            {
+                                "name": "RAGOPS_EXTRACT_TIMEOUT",
+                                "value": "600"
+                            }
+                        ],
+                        "envFrom": [
+                            {
+                                "configMapRef": {
+                                    "name": "rahbar-config"
+                                }
+                            }
+                        ],
+                        "image": "rahbar-indexer:09ac8a21351a-a03",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "indexer",
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "1536Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "512Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/datalake",
+                                "name": "datalake"
+                            },
+                            {
+                                "mountPath": "/results",
+                                "name": "results"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "OnFailure",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001
+                },
+                "serviceAccount": "indexer-sa",
+                "serviceAccountName": "indexer-sa",
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "name": "datalake",
+                        "persistentVolumeClaim": {
+                            "claimName": "rahbar-datalake-pvc"
+                        }
+                    },
+                    {
+                        "name": "results",
+                        "persistentVolumeClaim": {
+                            "claimName": "rahbar-results-pvc"
+                        }
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "tmp"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "completionTime": "2026-11-28T18:42:46Z",
+        "conditions": [
+            {
+                "lastProbeTime": "2026-11-28T18:42:46Z",
+                "lastTransitionTime": "2026-11-28T18:42:46Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "SuccessCriteriaMet"
+            },
+            {
+                "lastProbeTime": "2026-11-28T18:42:46Z",
+                "lastTransitionTime": "2026-11-28T18:42:46Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "Complete"
+            }
+        ],
+        "ready": 0,
+        "startTime": "2026-11-28T18:42:38Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}
