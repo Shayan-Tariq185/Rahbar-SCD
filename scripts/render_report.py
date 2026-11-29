@@ -93,7 +93,7 @@ def load_artifacts(inputs: dict, *, draft: bool) -> tuple[dict, list[str]]:
         if not path.is_relative_to(ROOT) or not path.is_file():
             raise ValueError(f'Invalid explicit artifact path: {name}')
         artifact = read_json(path)
-        if name in {'baseline_a', 'drift_ab', 'change_baseline', 'candidate_bad', 'candidate_good'}:
+        if name in {'baseline_a', 'drift_ab', 'change_baseline', 'candidate_bad', 'candidate_good', 'candidate_good_failed', 'final_v2'}:
             measured_suite(artifact)
         if artifact.get('provenance') == 'synthetic_fixture' or artifact.get('test_only'):
             raise ValueError('Test-only artifacts cannot populate report evidence')

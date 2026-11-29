@@ -37,7 +37,7 @@ spec:
                 - --collection
                 - rahbar_scheduled
                 - --batch-dir
-                - /datalake/inbox
+                - /datalake/inbox/scheduled
               envFrom:
                 - configMapRef:
                     name: rahbar-config

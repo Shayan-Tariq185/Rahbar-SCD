@@ -17,7 +17,7 @@ spec:
     fsGroup: 10001
   containers:
   - name: exporter
-    image: rahbar-eval:build-required
+    image: rahbar-eval:837ab482ab37-m2
     imagePullPolicy: IfNotPresent
     env: []
     securityContext:

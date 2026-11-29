@@ -1,0 +1,1059 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "4",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"rahbar-api\"},\"name\":\"api\",\"namespace\":\"rahbar\"},\"spec\":{\"replicas\":3,\"selector\":{\"matchLabels\":{\"app\":\"rahbar-api\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-api\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"LLM_API_KEY\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"LLM_API_KEY\",\"name\":\"rahbar-secret\",\"optional\":true}}}],\"envFrom\":[{\"configMapRef\":{\"name\":\"rahbar-config\"}}],\"image\":\"rahbar-api:dev\",\"imagePullPolicy\":\"IfNotPresent\",\"lifecycle\":{\"preStop\":{\"exec\":{\"command\":[\"/bin/sh\",\"-c\",\"sleep 5\"]}}},\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":8000},\"periodSeconds\":10,\"timeoutSeconds\":3},\"name\":\"api\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":8000},\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":30,\"httpGet\":{\"path\":\"/healthz\",\"port\":8000},\"initialDelaySeconds\":2,\"periodSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"serviceAccountName\":\"api-sa\",\"terminationGracePeriodSeconds\":30,\"volumes\":[{\"emptyDir\":{},\"name\":\"tmp\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-15T20:44:58Z",
+                "generation": 28,
+                "labels": {
+                    "app": "rahbar-api"
+                },
+                "name": "api",
+                "namespace": "rahbar",
+                "resourceVersion": "33228",
+                "uid": "3940c0e8-5f47-4918-be66-b10691a1e021"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 3,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "rahbar-api"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "annotations": {
+                            "kubectl.kubernetes.io/restartedAt": "2026-11-16T02:10:27+05:00"
+                        },
+                        "labels": {
+                            "app": "rahbar-api"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "EMBED_MODEL",
+                                        "value": "nomic-embed-text"
+                                    },
+                                    {
+                                        "name": "TRACES_DIR",
+                                        "value": "/traces"
+                                    },
+                                    {
+                                        "name": "EVAL_INTERNAL_ENABLED",
+                                        "value": "true"
+                                    },
+                                    {
+                                        "name": "LLM_API_KEY",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "LLM_API_KEY",
+                                                "name": "rahbar-secret-alt",
+                                                "optional": false
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "CHROMA_COLLECTION",
+                                        "value": "rahbar_a"
+                                    },
+                                    {
+                                        "name": "TOP_K",
+                                        "value": "5"
+                                    },
+                                    {
+                                        "name": "API_IMAGE",
+                                        "value": "rahbar-api:2124c3713328-a03"
+                                    },
+                                    {
+                                        "name": "EMBED_VERSION",
+                                        "value": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+                                    },
+                                    {
+                                        "name": "OLLAMA_URL",
+                                        "value": "http://host.docker.internal:11434"
+                                    },
+                                    {
+                                        "name": "RETRIEVER",
+                                        "value": "chroma"
+                                    },
+                                    {
+                                        "name": "LLM_PROVIDER",
+                                        "value": "hosted"
+                                    },
+                                    {
+                                        "name": "LLM_MODEL",
+                                        "value": "qwen/qwen3.8-27b"
+                                    },
+                                    {
+                                        "name": "HOSTED_BASE_URL",
+                                        "value": "https://api.groq.com/openai/v1"
+                                    }
+                                ],
+                                "envFrom": [
+                                    {
+                                        "configMapRef": {
+                                            "name": "rahbar-config"
+                                        }
+                                    }
+                                ],
+                                "image": "rahbar-api:2124c3713328-a03",
+                                "imagePullPolicy": "IfNotPresent",
+                                "lifecycle": {
+                                    "preStop": {
+                                        "exec": {
+                                            "command": [
+                                                "/bin/sh",
+                                                "-c",
+                                                "sleep 5"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/healthz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "api",
+                                "ports": [
+                                    {
+                                        "containerPort": 8000,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/readyz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "256Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 30,
+                                    "httpGet": {
+                                        "path": "/healthz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/traces",
+                                        "name": "traces"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001
+                        },
+                        "serviceAccount": "api-sa",
+                        "serviceAccountName": "api-sa",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "name": "traces",
+                                "persistentVolumeClaim": {
+                                    "claimName": "rahbar-traces-pvc"
+                                }
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 3,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-28T17:11:22Z",
+                        "lastUpdateTime": "2026-11-28T17:11:22Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-15T20:44:58Z",
+                        "lastUpdateTime": "2026-11-28T17:14:32Z",
+                        "message": "ReplicaSet \"api-b7cbfbdfc\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 28,
+                "readyReplicas": 3,
+                "replicas": 3,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 3
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "7",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"rahbar-api-candidate\"},\"name\":\"api-candidate\",\"namespace\":\"rahbar\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"rahbar-api-candidate\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-api-candidate\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"EMBED_MODEL\",\"value\":\"nomic-embed-text\"},{\"name\":\"TRACES_DIR\",\"value\":\"/traces\"},{\"name\":\"EVAL_INTERNAL_ENABLED\",\"value\":\"true\"},{\"name\":\"LLM_API_KEY\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"LLM_API_KEY\",\"name\":\"rahbar-secret\",\"optional\":true}}},{\"name\":\"CHROMA_COLLECTION\",\"value\":\"rahbar_a\"},{\"name\":\"TOP_K\",\"value\":\"5\"},{\"name\":\"API_IMAGE\",\"value\":\"rahbar-api:2124c3713328-a03\"},{\"name\":\"EMBED_VERSION\",\"value\":\"0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f\"},{\"name\":\"OLLAMA_URL\",\"value\":\"http://host.docker.internal:11434\"},{\"name\":\"RETRIEVER\",\"value\":\"chroma\"},{\"name\":\"LLM_PROVIDER\",\"value\":\"hosted\"},{\"name\":\"LLM_MODEL\",\"value\":\"openai/gpt-oss-20b\"},{\"name\":\"HOSTED_BASE_URL\",\"value\":\"https://api.groq.com/openai/v1\"}],\"envFrom\":[{\"configMapRef\":{\"name\":\"rahbar-config\"}}],\"image\":\"rahbar-api:2124c3713328-a03\",\"imagePullPolicy\":\"IfNotPresent\",\"lifecycle\":{\"preStop\":{\"exec\":{\"command\":[\"/bin/sh\",\"-c\",\"sleep 5\"]}}},\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":8000},\"periodSeconds\":10,\"timeoutSeconds\":3},\"name\":\"api\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":8000},\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":30,\"httpGet\":{\"path\":\"/healthz\",\"port\":8000},\"initialDelaySeconds\":2,\"periodSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/traces\",\"name\":\"traces\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"serviceAccountName\":\"api-sa\",\"terminationGracePeriodSeconds\":30,\"volumes\":[{\"name\":\"traces\",\"persistentVolumeClaim\":{\"claimName\":\"rahbar-traces-pvc\"}},{\"emptyDir\":{},\"name\":\"tmp\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-28T14:23:23Z",
+                "generation": 7,
+                "labels": {
+                    "app": "rahbar-api-candidate"
+                },
+                "name": "api-candidate",
+                "namespace": "rahbar",
+                "resourceVersion": "35189",
+                "uid": "11f0498d-c6c5-450b-a272-f6ba0c64cd50"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "rahbar-api-candidate"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "rahbar-api-candidate"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "EMBED_MODEL",
+                                        "value": "nomic-embed-text"
+                                    },
+                                    {
+                                        "name": "TRACES_DIR",
+                                        "value": "/traces"
+                                    },
+                                    {
+                                        "name": "EVAL_INTERNAL_ENABLED",
+                                        "value": "true"
+                                    },
+                                    {
+                                        "name": "LLM_API_KEY",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "LLM_API_KEY",
+                                                "name": "rahbar-secret-alt",
+                                                "optional": false
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "CHROMA_COLLECTION",
+                                        "value": "rahbar_cand_good"
+                                    },
+                                    {
+                                        "name": "TOP_K",
+                                        "value": "6"
+                                    },
+                                    {
+                                        "name": "API_IMAGE",
+                                        "value": "rahbar-api:2124c3713328-a03"
+                                    },
+                                    {
+                                        "name": "EMBED_VERSION",
+                                        "value": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+                                    },
+                                    {
+                                        "name": "OLLAMA_URL",
+                                        "value": "http://host.docker.internal:11434"
+                                    },
+                                    {
+                                        "name": "RETRIEVER",
+                                        "value": "chroma"
+                                    },
+                                    {
+                                        "name": "LLM_PROVIDER",
+                                        "value": "hosted"
+                                    },
+                                    {
+                                        "name": "LLM_MODEL",
+                                        "value": "qwen/qwen3.8-27b"
+                                    },
+                                    {
+                                        "name": "HOSTED_BASE_URL",
+                                        "value": "https://api.groq.com/openai/v1"
+                                    }
+                                ],
+                                "envFrom": [
+                                    {
+                                        "configMapRef": {
+                                            "name": "rahbar-config"
+                                        }
+                                    }
+                                ],
+                                "image": "rahbar-api:2124c3713328-a03",
+                                "imagePullPolicy": "IfNotPresent",
+                                "lifecycle": {
+                                    "preStop": {
+                                        "exec": {
+                                            "command": [
+                                                "/bin/sh",
+                                                "-c",
+                                                "sleep 5"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/healthz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "api",
+                                "ports": [
+                                    {
+                                        "containerPort": 8000,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/readyz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "256Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 30,
+                                    "httpGet": {
+                                        "path": "/healthz",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/traces",
+                                        "name": "traces"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001
+                        },
+                        "serviceAccount": "api-sa",
+                        "serviceAccountName": "api-sa",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "name": "traces",
+                                "persistentVolumeClaim": {
+                                    "claimName": "rahbar-traces-pvc"
+                                }
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-28T14:23:32Z",
+                        "lastUpdateTime": "2026-11-28T14:23:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-28T14:23:23Z",
+                        "lastUpdateTime": "2026-11-28T17:42:13Z",
+                        "message": "ReplicaSet \"api-candidate-6cdcdbd78f\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 7,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"rahbar-chroma\"},\"name\":\"chroma\",\"namespace\":\"rahbar\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"rahbar-chroma\"}},\"serviceName\":\"chroma\",\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-chroma\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"CHROMA_PORT\",\"value\":\"8000\"},{\"name\":\"IS_PERSISTENT\",\"value\":\"TRUE\"},{\"name\":\"PERSIST_DIRECTORY\",\"value\":\"/data\"},{\"name\":\"ANONYMIZED_TELEMETRY\",\"value\":\"FALSE\"}],\"image\":\"chromadb/chroma:1.0.12\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/api/v2/heartbeat\",\"port\":8000},\"periodSeconds\":10,\"timeoutSeconds\":3},\"name\":\"chroma\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/api/v2/heartbeat\",\"port\":8000},\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":false},\"startupProbe\":{\"failureThreshold\":20,\"httpGet\":{\"path\":\"/api/v2/heartbeat\",\"port\":8000},\"initialDelaySeconds\":5,\"periodSeconds\":5},\"volumeMounts\":[{\"mountPath\":\"/data\",\"name\":\"chroma-data\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":1000,\"runAsGroup\":1000,\"runAsNonRoot\":true,\"runAsUser\":1000},\"serviceAccountName\":\"chroma-sa\",\"volumes\":[{\"emptyDir\":{},\"name\":\"tmp\"}]}},\"volumeClaimTemplates\":[{\"metadata\":{\"name\":\"chroma-data\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}}}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T20:44:58Z",
+                "generation": 2,
+                "labels": {
+                    "app": "rahbar-chroma"
+                },
+                "name": "chroma",
+                "namespace": "rahbar",
+                "resourceVersion": "18888",
+                "uid": "b3bc5936-694f-4414-97e8-fa912d233bde"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "rahbar-chroma"
+                    }
+                },
+                "serviceName": "chroma",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "rahbar-chroma"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "CHROMA_PORT",
+                                        "value": "8000"
+                                    },
+                                    {
+                                        "name": "IS_PERSISTENT",
+                                        "value": "TRUE"
+                                    },
+                                    {
+                                        "name": "PERSIST_DIRECTORY",
+                                        "value": "/data"
+                                    },
+                                    {
+                                        "name": "ANONYMIZED_TELEMETRY",
+                                        "value": "FALSE"
+                                    }
+                                ],
+                                "image": "chromadb/chroma:1.0.12",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/api/v2/heartbeat",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "chroma",
+                                "ports": [
+                                    {
+                                        "containerPort": 8000,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/api/v2/heartbeat",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "1536Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "200m",
+                                        "memory": "512Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": false
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 20,
+                                    "httpGet": {
+                                        "path": "/api/v2/heartbeat",
+                                        "port": 8000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 5,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "chroma-data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 1000,
+                            "runAsGroup": 1000,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1000
+                        },
+                        "serviceAccount": "chroma-sa",
+                        "serviceAccountName": "chroma-sa",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "volumeClaimTemplates": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "PersistentVolumeClaim",
+                        "metadata": {
+                            "name": "chroma-data"
+                        },
+                        "spec": {
+                            "accessModes": [
+                                "ReadWriteOnce"
+                            ],
+                            "resources": {
+                                "requests": {
+                                    "storage": "1Gi"
+                                }
+                            },
+                            "volumeMode": "Filesystem"
+                        },
+                        "status": {
+                            "phase": "Pending"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "chroma-fcb84c759",
+                "observedGeneration": 2,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "chroma-fcb84c759",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"rahbar-indexer\",\"ragops/writer\":\"true\"},\"name\":\"ragops-ingest-1795887788-82635\",\"namespace\":\"rahbar\"},\"spec\":{\"backoffLimit\":1,\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-indexer\",\"ragops/writer\":\"true\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"python\",\"-m\",\"ragops.ingest\",\"run\",\"--collection\",\"rahbar_resource_profile\",\"--batch-dir\",\"/datalake/inbox/rahbar_resource_profile-20261128T174308Z\"],\"env\":[{\"name\":\"RAGOPS_EXTRACT_TIMEOUT\",\"value\":\"600\"}],\"envFrom\":[{\"configMapRef\":{\"name\":\"rahbar-config\"}}],\"image\":\"rahbar-indexer:09ac8a21351a-a03\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"indexer\",\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"1536Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"512Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/datalake\",\"name\":\"datalake\"},{\"mountPath\":\"/results\",\"name\":\"results\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"enableServiceLinks\":false,\"restartPolicy\":\"Never\",\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"serviceAccountName\":\"indexer-sa\",\"volumes\":[{\"name\":\"datalake\",\"persistentVolumeClaim\":{\"claimName\":\"rahbar-datalake-pvc\"}},{\"name\":\"results\",\"persistentVolumeClaim\":{\"claimName\":\"rahbar-results-pvc\"}},{\"emptyDir\":{},\"name\":\"tmp\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-28T17:43:08Z",
+                "generation": 1,
+                "labels": {
+                    "app": "rahbar-indexer",
+                    "ragops/writer": "true"
+                },
+                "name": "ragops-ingest-1795887788-82635",
+                "namespace": "rahbar",
+                "resourceVersion": "35351",
+                "uid": "eb3ba892-99d6-47e4-9509-37f6e51379c8"
+            },
+            "spec": {
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "eb3ba892-99d6-47e4-9509-37f6e51379c8"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "rahbar-indexer",
+                            "batch.kubernetes.io/controller-uid": "eb3ba892-99d6-47e4-9509-37f6e51379c8",
+                            "batch.kubernetes.io/job-name": "ragops-ingest-1795887788-82635",
+                            "controller-uid": "eb3ba892-99d6-47e4-9509-37f6e51379c8",
+                            "job-name": "ragops-ingest-1795887788-82635",
+                            "ragops/writer": "true"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "python",
+                                    "-m",
+                                    "ragops.ingest",
+                                    "run",
+                                    "--collection",
+                                    "rahbar_resource_profile",
+                                    "--batch-dir",
+                                    "/datalake/inbox/rahbar_resource_profile-20261128T174308Z"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "RAGOPS_EXTRACT_TIMEOUT",
+                                        "value": "600"
+                                    }
+                                ],
+                                "envFrom": [
+                                    {
+                                        "configMapRef": {
+                                            "name": "rahbar-config"
+                                        }
+                                    }
+                                ],
+                                "image": "rahbar-indexer:09ac8a21351a-a03",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "indexer",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "1536Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "250m",
+                                        "memory": "512Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/datalake",
+                                        "name": "datalake"
+                                    },
+                                    {
+                                        "mountPath": "/results",
+                                        "name": "results"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001
+                        },
+                        "serviceAccount": "indexer-sa",
+                        "serviceAccountName": "indexer-sa",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "name": "datalake",
+                                "persistentVolumeClaim": {
+                                    "claimName": "rahbar-datalake-pvc"
+                                }
+                            },
+                            {
+                                "name": "results",
+                                "persistentVolumeClaim": {
+                                    "claimName": "rahbar-results-pvc"
+                                }
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-28T17:44:20Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-28T17:44:20Z",
+                        "lastTransitionTime": "2026-11-28T17:44:20Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-28T17:44:20Z",
+                        "lastTransitionTime": "2026-11-28T17:44:20Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-28T17:43:08Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{\"rahbar/resources\":\"provisional; measure workload before final report\",\"rahbar/run-id\":\"eval-20261128t174215z-cb0334e0\"},\"labels\":{\"app\":\"rahbar-eval\"},\"name\":\"rahbar-eval-good-demo\",\"namespace\":\"rahbar\"},\"spec\":{\"activeDeadlineSeconds\":7200,\"backoffLimit\":0,\"template\":{\"metadata\":{\"labels\":{\"app\":\"rahbar-eval\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"EVAL_RUN_ID\",\"value\":\"eval-20261128t174215z-cb0334e0\"},{\"name\":\"EVAL_MODE\",\"value\":\"suite\"},{\"name\":\"EVAL_REPEAT\",\"value\":\"2\"},{\"name\":\"EVAL_BASELINE_MODE\",\"value\":\"false\"},{\"name\":\"RAGOPS_EVAL_IMAGE\",\"value\":\"rahbar-eval:837ab482ab37-m2\"},{\"name\":\"EVAL_GOLDEN_VERSION\",\"value\":\"v1\"},{\"name\":\"TARGET_API\",\"value\":\"http://api-candidate.rahbar.svc.cluster.local:8000\"},{\"name\":\"OLLAMA_URL\",\"value\":\"http://host.docker.internal:11434\"},{\"name\":\"JUDGE_MODEL\",\"value\":\"llama3.2:3b\"}],\"image\":\"rahbar-eval:837ab482ab37-m2\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"evaluation\",\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/results\",\"name\":\"results\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"},{\"mountPath\":\"/config\",\"name\":\"gate\",\"readOnly\":true}]}],\"enableServiceLinks\":false,\"restartPolicy\":\"Never\",\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"serviceAccountName\":\"eval-sa\",\"volumes\":[{\"name\":\"results\",\"persistentVolumeClaim\":{\"claimName\":\"rahbar-eval-results-pvc\"}},{\"emptyDir\":{},\"name\":\"tmp\"},{\"configMap\":{\"name\":\"release-gate\"},\"name\":\"gate\"}]}}}}\n",
+                    "rahbar/resources": "provisional; measure workload before final report",
+                    "rahbar/run-id": "eval-20261128t174215z-cb0334e0"
+                },
+                "creationTimestamp": "2026-11-28T17:42:19Z",
+                "generation": 1,
+                "labels": {
+                    "app": "rahbar-eval"
+                },
+                "name": "rahbar-eval-good-demo",
+                "namespace": "rahbar",
+                "resourceVersion": "35190",
+                "uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 7200,
+                "backoffLimit": 0,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "rahbar-eval",
+                            "batch.kubernetes.io/controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d",
+                            "batch.kubernetes.io/job-name": "rahbar-eval-good-demo",
+                            "controller-uid": "3c7d112c-d545-4fd9-ad11-40b08755b44d",
+                            "job-name": "rahbar-eval-good-demo"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "EVAL_RUN_ID",
+                                        "value": "eval-20261128t174215z-cb0334e0"
+                                    },
+                                    {
+                                        "name": "EVAL_MODE",
+                                        "value": "suite"
+                                    },
+                                    {
+                                        "name": "EVAL_REPEAT",
+                                        "value": "2"
+                                    },
+                                    {
+                                        "name": "EVAL_BASELINE_MODE",
+                                        "value": "false"
+                                    },
+                                    {
+                                        "name": "RAGOPS_EVAL_IMAGE",
+                                        "value": "rahbar-eval:837ab482ab37-m2"
+                                    },
+                                    {
+                                        "name": "EVAL_GOLDEN_VERSION",
+                                        "value": "v1"
+                                    },
+                                    {
+                                        "name": "TARGET_API",
+                                        "value": "http://api-candidate.rahbar.svc.cluster.local:8000"
+                                    },
+                                    {
+                                        "name": "OLLAMA_URL",
+                                        "value": "http://host.docker.internal:11434"
+                                    },
+                                    {
+                                        "name": "JUDGE_MODEL",
+                                        "value": "llama3.2:3b"
+                                    }
+                                ],
+                                "image": "rahbar-eval:837ab482ab37-m2",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "evaluation",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/results",
+                                        "name": "results"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    },
+                                    {
+                                        "mountPath": "/config",
+                                        "name": "gate",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001
+                        },
+                        "serviceAccount": "eval-sa",
+                        "serviceAccountName": "eval-sa",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "name": "results",
+                                "persistentVolumeClaim": {
+                                    "claimName": "rahbar-eval-results-pvc"
+                                }
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "release-gate"
+                                },
+                                "name": "gate"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "active": 1,
+                "ready": 1,
+                "startTime": "2026-11-28T17:42:19Z",
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -23,8 +23,8 @@ absolute path and Python environment.
 export PROFILE=minikube
 export RAGOPS_PY=/home/shayantariq/.cache/rahbar-m2-validation-20261125/bin/python
 export OLLAMA_URL=http://host.docker.internal:11434
-export INDEXER_IMAGE=rahbar-indexer:85f796826cda-a03
-export RAGOPS_EVAL_IMAGE=rahbar-eval:52989146143d-m2
+export INDEXER_IMAGE=rahbar-indexer:09ac8a21351a-a03
+export RAGOPS_EVAL_IMAGE=rahbar-eval:837ab482ab37-m2
 ```
 
 Install the API/indexer development and evaluation requirements in a Python 3.12
@@ -79,7 +79,7 @@ kubectl wait --for=condition=Ready pod/runtime-shell -n rahbar --timeout=180s
 The API initially remains unready until its collection exists and has real
 embeddings. This is expected; do not replace its model pin with a fixture model.
 The new scheduled writer targets `rahbar_scheduled`, not a frozen benchmark
-collection. Put a complete metadata-bearing upload in `/datalake/inbox` before
+collection. Put a complete metadata-bearing upload in `/datalake/inbox/scheduled` before
 rehearsing a scheduled ingestion. The legacy A02 CronJob is suspended by the
 runtime overlay.
 

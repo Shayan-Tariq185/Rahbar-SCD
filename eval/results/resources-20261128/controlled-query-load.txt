@@ -1,0 +1,160 @@
+# Resource Sampling Report (controlled-query-load)
+# Namespace: rahbar | Duration: 60s | Interval: 5s
+# Limitation: kubectl top reports periodic cAdvisor windowed samples, not exact instantaneous peak RSS.
+
+=== Sample 1 (2026-11-28T17:39:44Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          21m          74Mi            
+chroma-0                         chroma       7m           1085Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        0m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 2 (2026-11-28T17:39:49Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          21m          74Mi            
+chroma-0                         chroma       7m           1085Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        0m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 3 (2026-11-28T17:39:54Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          21m          74Mi            
+chroma-0                         chroma       7m           1085Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        0m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 4 (2026-11-28T17:40:00Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          21m          74Mi            
+chroma-0                         chroma       7m           1085Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        0m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 5 (2026-11-28T17:40:05Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 6 (2026-11-28T17:40:10Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 7 (2026-11-28T17:40:15Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 8 (2026-11-28T17:40:20Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 9 (2026-11-28T17:40:25Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 10 (2026-11-28T17:40:30Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 11 (2026-11-28T17:40:35Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+
+=== Sample 12 (2026-11-28T17:40:40Z) ===
+POD                              NAME         CPU(cores)   MEMORY(bytes)   
+api-b7cbfbdfc-f4nh6              api          4m           68Mi            
+api-b7cbfbdfc-gq9vt              api          4m           68Mi            
+api-b7cbfbdfc-zcpjv              api          4m           68Mi            
+api-candidate-56749d8c4b-jh5bg   api          23m          75Mi            
+chroma-0                         chroma       9m           1084Mi          
+eval-results-shell               exporter     0m           4Mi             
+rahbar-eval-bad-ggpsj            evaluation   1m           42Mi            
+redis-7c7cd5794-p82b4            redis        8m           11Mi            
+runtime-shell                    shell        1m           25Mi            
+ui-7f85985784-8vbx2              ui           1m           3Mi             
+

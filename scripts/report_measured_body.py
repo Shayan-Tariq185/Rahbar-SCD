@@ -84,12 +84,19 @@ def build(inputs, artifacts, p, table, page_break):
 
     page = p('Controlled pipeline change and release', 'Heading1')
     rows = []
-    for label, key in [('Baseline', 'change_baseline'), ('Poor candidate', 'candidate_bad'), ('Changed candidate', 'candidate_good')]:
+    for label, key in [('Baseline', 'change_baseline'), ('Top 1 candidate', 'candidate_bad'),
+                       ('Top 6 first try', 'candidate_good_failed'), ('Top 6 retry', 'candidate_good')]:
         source = artifacts.get(key)
+        def worst(level, name, high=False):
+            if not source:
+                return None
+            values = [run[level][name]['value'] for run in source['runs']]
+            return max(values) if high else min(values)
         rows.append([label, str(source['config']['top_k']) if source else 'Pending',
-                     number(metric(key, 'component', 'recall_at_5')), number(metric(key, 'e2e', 'faithfulness')),
-                     number(metric(key, 'e2e', 'citation_validity')), number(metric(key, 'e2e', 'latency_p95_ms'))])
-    page += table(['Target', 'Top k', 'Recall 5', 'Faithful', 'Citations', 'p95 ms'], rows, [2160, 800, 1600, 1600, 1600, 1600])
+                     number(worst('component', 'recall_at_5')), number(worst('e2e', 'faithfulness')),
+                     number(worst('e2e', 'citation_validity')), number(worst('e2e', 'latency_p95_ms', True))])
+    page += table(['Target', 'Top k', 'Min recall 5', 'Min faithful', 'Min citations', 'Max p95 ms'], rows, [2160, 800, 1600, 1600, 1600, 1600])
+    page += p('The table uses the worst metric across both complete passes. Every attempt remains in the evidence, including the first top-k 6 latency failure; the frozen limits are unchanged.')
     page += p(text('experiment_control'))
     page += p('Original policy frozen before candidate outcomes', 'Heading2')
     page += p(text('gate_policy'))

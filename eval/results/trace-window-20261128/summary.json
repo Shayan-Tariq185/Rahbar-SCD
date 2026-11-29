@@ -1,0 +1,30 @@
+{
+  "total_queries": 570,
+  "abstention_rate": 0.4105,
+  "cache_hit_rate": 0.0,
+  "injection_attempts": 6,
+  "top1_similarity": {
+    "count": 570,
+    "min": 0.5892,
+    "p50": 0.757,
+    "mean": 0.7542,
+    "p95": 0.877,
+    "max": 0.9356
+  },
+  "stage_latency_p95_ms": {
+    "cache_lookup": 0.001,
+    "embed": 0.001,
+    "generate": 21779.453,
+    "guardrail": 1.589,
+    "retrieve": 286.963,
+    "total": 21964.453,
+    "validate": 0.137
+  },
+  "outcomes": {
+    "answered": 336,
+    "abstained": 227,
+    "error": 7
+  },
+  "traces_dir": "eval/results/trace-window-20261128/traces",
+  "since": "all"
+}
